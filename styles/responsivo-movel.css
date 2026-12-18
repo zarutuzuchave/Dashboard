@@ -1,0 +1,69 @@
+@media (max-width: 620px) {
+  .limite { width: calc(100% - 28px) }
+  .utilidades { gap: 10px }
+  #fonte { font-size: 11px; gap: 5px }
+  nav { gap: 0; justify-content: space-between }
+  nav a { gap: 5px; font-size: 12px }
+  nav svg { width: 16px }
+  .cabecalho .acoes { width: 100% }
+  .cabecalho .botao { flex: 1 }
+  .card { border-radius: 12px }
+  .metricas { margin-top: 16px; gap: 10px }
+  .graficos, .tabela { margin-top: 12px }
+  .metrica { padding: 13px; min-height: 94px; align-items: start }
+  .metrica h2, .rotulo { font-size: 12px }
+  .metrica strong { margin-top: 12px; font-size: 26px }
+  .arte { position: absolute; bottom: 8px; right: 13px; width: 46px }
+  .grafico, .ferramentas { padding: 14px }
+  .grafico h2, h2 { font-size: 15px }
+  .distribuicao { gap: 4%; height: 190px }
+  .anel { width: 39% }
+  .anel strong { font-size: 20px }
+  .anel span { font-size: 11px }
+  #legenda button { gap: 6px; font-size: 11.5px; padding: 9px 0; grid-template-columns: 9px 1fr auto 38px }
+  #legenda small { font-size: 10.5px }
+  #legenda i { width: 8px; height: 8px }
+  .ferramentas .acoes { width: 100%; min-width: 100%; gap: 7px }
+  .busca, .botao { padding-inline: 10px; gap: 6px; font-size: 12px }
+  kbd { display: none }
+  #paginas { width: 100%; justify-content: center }
+  .origem { font-size: 12px }
+  .rodape { padding-inline: 12px }
+  table, thead, tbody { display: block; font-size: 12px }
+  thead tr { display: flex; overflow-x: auto; gap: 16px; padding-inline: 14px }
+  thead th, thead th:first-child, thead th:nth-child(2) { padding: 0; display: flex; width: auto; border: 0 }
+  thead th:last-child { display: none }
+  tbody tr {
+    display: grid; grid-template-columns: minmax(0,1fr) auto auto 34px; gap: 7px 13px;
+    padding: 13px 14px; align-items: center; border-top: 1px solid var(--linha);
+  }
+  tbody td, tbody td:first-child, tbody td:last-child { height: auto; min-width: 0; width: auto; border: 0; padding: 0 }
+  td:first-child { grid-column: 1/4 }
+  td:nth-child(2) { grid-area: 2/1/3/5; font-size: 13px }
+  td:nth-child(3) { grid-row: 3 }
+  td:nth-child(4) { grid-area: 3/2/4/3 }
+  td:nth-child(4)::before { content: "Depósito " }
+  td:nth-child(5) { grid-area: 3/3/4/5; text-align: right }
+  td:nth-child(5)::before { content: "Linha " }
+  td:last-child { grid-area: 1/4/2/5; justify-self: end }
+  .etiqueta { max-width: 100%; overflow-wrap: anywhere }
+  .rodape { border-top: 1px solid var(--linha) }
+  dialog { padding: 18px }
+  #barras { min-width: 0; height: max(145px, calc(var(--barras, 0) * 30px)); padding: 0 }
+  .grade { display: none }
+  .colunas { inset: 0 35px 0 78px; flex-direction: column; justify-content: center }
+  .coluna { align-items: center; justify-content: start; max-width: none; max-height: 35px; min-height: 0 }
+  .coluna small { top: auto; right: calc(100% + 8px); max-width: 76px }
+  .coluna b { width: var(--valor); height: 15px; min-width: 2px; max-width: none; border-radius: 0 4px 4px 0; transform-origin: left }
+  .coluna b span { bottom: auto; top: 50%; left: calc(100% + 6px); transform: translateY(-50%); font-size: 11px }
+}
+@media (max-width: 390px) {
+  .arte { width: 38px }
+  .metrica { padding-inline: 9px }
+  .metrica h2, .rotulo { font-size: 11px }
+  #legenda button { grid-template-columns: 9px 1fr auto }
+  #legenda small { display: none }
+  .distribuicao { gap: 7% }
+  .grafico h2 { font-size: 14px }
+  #fonte .mini { display: none }
+}

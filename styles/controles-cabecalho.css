@@ -1,0 +1,44 @@
+.topo { background: var(--card); border-bottom: 1px solid var(--borda) }
+.barra { height: 70px; justify-content: start; gap: clamp(32px, 5vw, 82px) }
+.marca { font-size: 25px; font-weight: 850; letter-spacing: -1.2px; gap: 10px }
+.marca svg { height: 35px; width: 34px; stroke: none }
+nav { height: 100%; gap: clamp(16px, 2.6vw, 38px) }
+nav a { position: relative; height: 100%; font-weight: 550; color: var(--secundario); white-space: nowrap }
+nav a:hover, nav a[aria-current] { color: var(--ativo) }
+nav a[aria-current]::after {
+  content: ""; position: absolute; inset: auto 0 -1px;
+  height: 3px; background: var(--laranja); border-radius: 3px 3px 0 0;
+}
+.utilidades { margin-left: auto; gap: 18px }
+#fonte { font-size: 13px; font-weight: 500; color: var(--secundario) }
+#fonte svg:first-child { color: #15a078; width: 19px; height: 19px }
+#fonte:hover { color: var(--texto) }
+.utilidades::before { order: 1; content: ""; width: 1px; height: 24px; background: var(--borda) }
+#tema { order: 2; margin-left: -6px }
+#tema svg { width: 21px; height: 21px }
+.icone { color: var(--secundario); width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0 }
+.icone:hover { background: var(--etiqueta); color: var(--texto) }
+main { padding-block: 30px 44px }
+.origem { gap: 7px; margin-top: 8px; color: var(--secundario); font-size: 13px }
+.origem svg { width: 16px; height: 16px; color: var(--suave) }
+.ponto { width: 3px; height: 3px; background: var(--suave); border-radius: 50%; margin-inline: 5px }
+.botao, select, .busca {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+  height: 40px;
+  color: var(--texto);
+  padding-inline: 15px;
+  font-weight: 550;
+  font-size: 13px;
+}
+.botao { box-shadow: var(--sombra); white-space: nowrap }
+.botao:hover:enabled, select:hover { background: var(--claro); border-color: var(--suave) }
+.principal { background: #d8490b; border-color: #d8490b; color: white; font-weight: 650 }
+.principal:hover:enabled { background: #c13e08; border-color: #c13e08 }
+#atualizar:disabled svg { animation: giro .75s linear infinite }
+#aviso { background: var(--selecao); padding: 16px; border-left: 3px solid var(--laranja); margin-top: 18px }
+#ativos { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 18px }
+#ativos button { color: var(--ativo); font-size: 13px; border-radius: 8px; padding: 6px 9px; font-weight: 550; overflow-wrap: anywhere }
+#ativos button:not(:last-child) { background: var(--selecao); border: 1px solid #fd82354d }
+#ativos svg { width: 15px; height: 15px }

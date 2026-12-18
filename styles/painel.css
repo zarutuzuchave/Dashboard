@@ -1,0 +1,28 @@
+.card { background: var(--card); border: 1px solid var(--borda); border-radius: 15px; box-shadow: var(--sombra); min-width: 0 }
+.metricas, .graficos { display: grid; gap: 18px }
+.metricas { grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: 24px }
+.metrica {
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: 15px clamp(15px,1.55vw,24px); min-height: 116px; text-align: left;
+}
+.metrica h2, .rotulo { display: block; color: var(--secundario); font-weight: 550; font-size: 14px; letter-spacing: -.2px }
+.metrica strong { display: block; font-size: 34px; font-weight: 700; letter-spacing: -1.25px; margin-top: 8px; line-height: 1.15 }
+#repeticoes:hover, #repeticoes[aria-pressed=true] { border-color: var(--serie4) }
+.laranja { --cor: #fa7024 }
+.azul { --cor: #4c84f8 }
+.verde { --cor: #11a88e }
+.roxo { --cor: #9463eb }
+.metrica::after {
+  content: ""; position: absolute; width: 50%; right: 0; inset-block: 0; z-index: -1;
+  background: radial-gradient(circle, var(--cor) .7px, transparent 1px) 0 0 / 9px 9px;
+  opacity: .24; mask-image: linear-gradient(90deg,transparent,black);
+}
+.arte { width: clamp(60px,6vw,88px); height: auto; color: var(--cor); stroke-width: 1.55; margin-right: -5px }
+.sombra { fill: currentColor; opacity: .1; stroke: none }
+.tampa { fill: color-mix(in srgb, currentColor 13%, var(--card)) }
+.lado { fill: color-mix(in srgb, currentColor 27%, var(--card)) }
+.frente { fill: color-mix(in srgb, currentColor 40%, var(--card)) }
+.fita { fill: color-mix(in srgb, currentColor 58%, var(--card)) }
+.escuro .arte { filter: brightness(1.3) }
+

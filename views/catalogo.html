@@ -1,0 +1,33 @@
+    <section class="card tabela" aria-labelledby="nomeTabela">
+      <div class="ferramentas">
+        <h2 id="nomeTabela">Produtos <span id="contagem" aria-live="polite">—</span></h2>
+        <div class="acoes">
+          <label class="busca">
+            <svg><use href="#lupa"/></svg>
+            <input id="busca" type="search" aria-label="Buscar produto ou código" placeholder="Buscar produto ou código..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <button id="filtrar" class="botao"><svg><use href="#ajustes"/></svg>Filtros<span id="nFiltros" hidden></span></button>
+        </div>
+      </div>
+      <div class="rolagem">
+        <table aria-label="Cadastros do Excel">
+          <thead><tr>
+            <th><button data-coluna="codigo">Código MNM</button></th>
+            <th><button data-coluna="produto">Produto</button></th>
+            <th><button data-coluna="grupo">Grupo</button></th>
+            <th><button data-coluna="deposito">Depósito</button></th>
+            <th><button data-coluna="linha" title="Ordenar pela linha de origem no Excel">Linha</button></th>
+            <th aria-label="Favorito"></th>
+          </tr></thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+      <div class="vazio" id="vazio" hidden></div>
+      <div class="rodape">
+        <label>Por página <select id="limite"><option>10</option><option>25</option><option>50</option><option>100</option></select></label>
+        <span id="intervalo"></span>
+        <div id="paginas" aria-label="Paginação"></div>
+      </div>
+    </section>
+    <noscript>Ative o JavaScript no navegador para consultar o catálogo.</noscript>

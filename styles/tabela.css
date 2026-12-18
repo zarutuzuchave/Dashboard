@@ -1,0 +1,44 @@
+/* Consulta e paginação */
+.tabela { margin-top: 20px; overflow: hidden }
+#nomeTabela { scroll-margin-top: 25px }
+#paginas .voltar { display: flex }
+.ferramentas { padding: 18px 22px }
+#contagem, #nFavoritos, #nFiltros { background: var(--etiqueta); color: var(--secundario); padding: 2px 9px; font-weight: 600; font-size: 12px; border-radius: 20px; letter-spacing: 0 }
+#nFavoritos, #nFiltros { background: var(--selecao); color: var(--ativo); padding-inline: 6px }
+.busca { color: var(--suave); padding-inline: 12px; width: clamp(265px,26vw,380px); font-weight: 400; gap: 9px }
+.busca input { background: none; border: 0; padding: 0; flex: 1; color: var(--texto); height: 100%; outline: none }
+.busca input::placeholder { color: var(--suave) }
+.busca:focus-within { border-color: var(--laranja); box-shadow: 0 0 0 3px #f763201b }
+kbd { padding: 0 6px; font: 12px/19px monospace; background: var(--claro); border: 1px solid var(--borda); border-radius: 5px }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px }
+thead { background: var(--claro); color: var(--secundario) }
+th, td { padding: 10px 14px; border-block: 1px solid var(--linha) }
+th { font-weight: 550; white-space: nowrap; font-size: 12px; height: 43px }
+th:first-child, td:first-child { padding-left: 23px; width: 16% }
+th:nth-child(2) { width: 42% }
+th:last-child, td:last-child { padding-right: 20px; width: 54px }
+th button { gap: 6px }
+th svg { width: 14px; height: 14px; color: var(--suave) }
+th[aria-sort] svg { color: var(--ativo) }
+th[aria-sort=ascending] svg, .voltar { transform: rotate(180deg) }
+tbody tr { transition: background .15s }
+tbody tr:hover { background: var(--claro) }
+td { height: 53px; color: var(--secundario) }
+td:nth-child(2) { min-width: 265px }
+.produto { text-align: left; font-weight: 500; color: var(--texto); overflow-wrap: anywhere }
+.produto:hover, .codigo:hover, .codigo:hover svg { color: var(--ativo) }
+.codigo { font-weight: 600; gap: 10px; color: var(--texto); white-space: nowrap }
+.codigo svg { width: 15px; height: 15px; color: var(--suave) }
+.etiqueta { padding: 4px 10px; border-radius: 6px; background: var(--etiqueta); font-size: 12px; font-weight: 500 }
+.etiqueta:hover { color: var(--ativo); background: var(--selecao) }
+.favorito { color: var(--suave); width: 30px; height: 30px }
+.favorito:hover, .favorito[aria-pressed=true] { color: #f3a812 }
+.favorito[aria-pressed=true] svg { fill: currentColor }
+.rodape { color: var(--secundario); font-size: 12px; justify-content: flex-end; padding: 15px 22px; gap: 24px }
+.rodape label { margin-right: auto }
+.rodape select { padding-inline: 6px; height: 32px; font-size: inherit }
+#paginas { gap: 4px }
+#paginas button { width: 31px; height: 31px; border-radius: 7px }
+#paginas button:hover:enabled { background: var(--etiqueta) }
+#paginas button[aria-current] { color: var(--ativo); background: var(--selecao); font-weight: 650 }
+

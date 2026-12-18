@@ -1,0 +1,44 @@
+
+  <header class="topo">
+    <div class="limite barra">
+      <a class="marca" href="#geral" aria-label="MNM, início">
+        <svg viewBox="0 0 36 38" aria-hidden="true">
+          <path fill="#ff843f" d="M18 0 35 9 18 18 1 9Z"/>
+          <path fill="#ff651f" d="M0 11 17 20V38L0 29Z"/>
+          <path fill="#e74c11" d="M19 20 36 11V29L19 38Z"/>
+          <path fill="white" d="m7 6 4-2 17 9v7l-4 2v-7Z"/>
+        </svg>MNM
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#geral" aria-current="page"><svg><use href="#painel"/></svg>Visão geral</a>
+        <a href="#catalogo"><svg><use href="#caixa"/></svg>Catálogo</a>
+        <a href="#favoritos"><svg><use href="#estrela"/></svg>Favoritos<span id="nFavoritos" hidden></span></a>
+      </nav>
+      <div class="utilidades">
+        <button id="fonte" title="Ver informações da planilha" disabled>
+          <svg><use href="#planilha"/></svg><span id="nomeArquivo">Planilha local</span>
+          <svg class="mini"><use href="#baixo"/></svg>
+        </button>
+        <button class="icone" id="tema" aria-label="Usar modo escuro"><svg><use href="#lua"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="limite">
+    <div class="cabecalho">
+      <div>
+        <h1 id="titulo">Painel de produtos</h1>
+        <div class="origem">
+          <svg><use href="#galpao"/></svg><span id="local">Base local</span>
+          <span class="ponto"></span>
+          <svg><use href="#relogio"/></svg><span id="hora" role="status">Lendo planilha…</span>
+        </div>
+      </div>
+      <div class="acoes">
+        <button class="botao" id="atualizar"><svg><use href="#reler"/></svg>Atualizar</button>
+        <button class="botao principal" id="exportar" disabled><svg><use href="#baixar"/></svg>Exportar CSV</button>
+      </div>
+    </div>
+    <div id="aviso" role="alert" hidden></div>
+    <div id="ativos" aria-label="Filtros ativos" hidden></div>
+
