@@ -1,5 +1,5 @@
 /* Janelas e mensagens */
-dialog { background: var(--card); border: 1px solid var(--borda); color: var(--texto); border-radius: 17px; padding: 24px; width: min(440px,92%); box-shadow: 0 20px 70px #0d17312e }
+dialog { background: var(--card); border: 1px solid var(--borda); color: var(--texto); border-radius: 17px; padding: 24px; width: min(440px,92%); box-shadow: 0 20px 70px #0d17312e, inset 0 1px 0 var(--vidro-reflexo) }
 dialog[open] { animation: entrar .18s }
 dialog::backdrop { background: #0e172969; backdrop-filter: blur(3px) }
 dialog h2 { font-size: 20px }

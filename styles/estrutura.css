@@ -3,10 +3,23 @@
 body {
   margin: 0;
   background: var(--fundo);
+  background-image:
+    linear-gradient(rgba(5, 17, 38, .14), rgba(5, 17, 38, .14)),
+    url("/styles/wallpaper.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--texto);
   font: 14px/1.45 Inter, "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .card, .topo, .botao, select, .busca, dialog {
+    -webkit-backdrop-filter: blur(22px) brightness(.35) saturate(145%);
+    backdrop-filter: blur(22px) brightness(.35) saturate(145%);
+  }
 }
 h1, h2, p { margin: 0 }
 h1 { font-size: 29px; letter-spacing: -1px; line-height: 1.25 }

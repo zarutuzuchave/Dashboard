@@ -12,16 +12,3 @@ const navegar = () => {
   if (atualizado) aplicar();
   window.scrollTo(0, 0);
 };
-
-const tema = escuro => {
-  document.documentElement.classList.toggle("escuro", escuro);
-  $("tema").innerHTML = icone(escuro ? "sol" : "lua");
-  $("tema").title = escuro ? "Usar modo claro" : "Usar modo escuro";
-  $("tema").setAttribute("aria-label", $("tema").title);
-};
-
-$("tema").onclick = () => {
-  const escuro = !document.documentElement.classList.contains("escuro");
-  tema(escuro);
-  salvar("tema", escuro ? "escuro" : "claro");
-};

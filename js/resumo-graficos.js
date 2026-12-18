@@ -27,7 +27,7 @@ const barras = grupos => {
   if (!lista.length) {
     painel.innerHTML = '<p class="vazio">Nenhum grupo nesta seleção.</p>';
     return;
-  };
+  }
 
   const maior = lista[0][1];
   const escala = Math.max(1, 10 ** Math.floor(Math.log10(maior / 4)));
@@ -39,12 +39,12 @@ const barras = grupos => {
 
   const colunas = lista.map(([grupo, n]) => {
     const parte = (100 * n / resultado.length).toLocaleString("pt-BR", {maximumFractionDigits: 1});
-    return `<button class="coluna" data-grupo="${escapar(grupo)}"
+    return `<button class="coluna" aria-pressed="${filtros.grupo === grupo}" data-grupo="${escapar(grupo)}"
       data-dica="${escapar(grupo)} • ${numero(n)} de ${numero(resultado.length)} (${parte}%)"
       style="--valor:${100 * n / maximo}%">
       <b><span>${numero(n)}</span></b><small>${escapar(rotulo(grupo))}</small>
     </button>`;
   }).join("");
   painel.innerHTML = `<div class="grade">${grade}</div><div class="colunas">${colunas}</div>`;
-}
+};
 

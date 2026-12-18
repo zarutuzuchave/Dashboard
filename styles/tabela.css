@@ -1,5 +1,5 @@
 /* Consulta e paginação */
-.tabela { margin-top: 20px; overflow: hidden }
+.tabela { margin-top: 20px; overflow: hidden; border: 1px solid var(--borda); border-radius: 10px; box-shadow: 0 8px 24px rgba(3, 14, 33, .1), inset 0 1px 0 var(--vidro-reflexo) }
 #nomeTabela { scroll-margin-top: 25px }
 #paginas .voltar { display: flex }
 .ferramentas { padding: 18px 22px }
@@ -11,9 +11,13 @@
 .busca:focus-within { border-color: var(--laranja); box-shadow: 0 0 0 3px #f763201b }
 kbd { padding: 0 6px; font: 12px/19px monospace; background: var(--claro); border: 1px solid var(--borda); border-radius: 5px }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px }
-thead { background: var(--claro); color: var(--secundario) }
+thead { background: var(--etiqueta); color: var(--texto); border-bottom: 2px solid color-mix(in srgb, var(--borda) 65%, var(--texto)); }
 th, td { padding: 10px 14px; border-block: 1px solid var(--linha) }
-th { font-weight: 550; white-space: nowrap; font-size: 12px; height: 43px }
+th { font-weight: 700; white-space: nowrap; font-size: 12px; height: 46px; text-transform: uppercase; letter-spacing: .35px; }
+th:nth-child(4), th:nth-child(5), td:nth-child(4), td:nth-child(5) { text-align: right }
+th:nth-child(4) button, th:nth-child(5) button { justify-content: flex-end; width: 100% }
+td:first-child, td:nth-child(4), td:nth-child(5) { font-variant-numeric: tabular-nums }
+td:first-child { text-align: right }
 th:first-child, td:first-child { padding-left: 23px; width: 16% }
 th:nth-child(2) { width: 42% }
 th:last-child, td:last-child { padding-right: 20px; width: 54px }
@@ -22,7 +26,8 @@ th svg { width: 14px; height: 14px; color: var(--suave) }
 th[aria-sort] svg { color: var(--ativo) }
 th[aria-sort=ascending] svg, .voltar { transform: rotate(180deg) }
 tbody tr { transition: background .15s }
-tbody tr:hover { background: var(--claro) }
+tbody tr:nth-child(even) { background: color-mix(in srgb, var(--claro) 88%, var(--card)) }
+tbody tr:hover { background: color-mix(in srgb, var(--selecao) 72%, var(--card)) }
 td { height: 53px; color: var(--secundario) }
 td:nth-child(2) { min-width: 265px }
 .produto { text-align: left; font-weight: 500; color: var(--texto); overflow-wrap: anywhere }

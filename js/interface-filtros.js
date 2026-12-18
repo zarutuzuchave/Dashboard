@@ -11,19 +11,25 @@ $("ativos").onclick = evento => {
 };
 $("filtrar").onclick = () => {
   campos.forEach(c => $(c).value = filtros[c] || "");
+  $("filtrar").setAttribute("aria-expanded", "true");
   $("filtros").showModal();
 };
 $("formFiltros").onsubmit = evento => {
   evento.preventDefault();
   campos.forEach(c => filtros[c] = $(c).value);
+  $("filtrar").setAttribute("aria-expanded", "false");
   $("filtros").close();
   aplicar();
 };
 $("formFiltros").onreset = () => {
   filtros = {};
+  $("filtrar").setAttribute("aria-expanded", "false");
   $("filtros").close();
   aplicar();
 };
+$("filtros").addEventListener("close", () => {
+  $("filtrar").setAttribute("aria-expanded", "false");
+});
 $("repeticoes").onclick = () => alternarFiltro("tipo", "repetida");
 $("busca").oninput = aplicar;
 $("top").onchange = () => resumo();

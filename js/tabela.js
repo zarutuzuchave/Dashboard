@@ -30,9 +30,9 @@ const tabela = () => {
   let links = `<button aria-label="Página anterior" data-pagina="${pagina - 1}" ${pagina === 1 ? "disabled" : ""}><span class="voltar">${icone("seta")}</span></button>`;
   for (let n = primeira; n <= Math.min(paginas, primeira + 4); n++) {
     links += `<button data-pagina="${n}" ${n === pagina ? 'aria-current="page"' : ""}>${n}</button>`;
-  };
+  }
   $("paginas").innerHTML = links + `<button aria-label="Próxima página" data-pagina="${pagina + 1}" ${pagina === paginas ? "disabled" : ""}>${icone("seta")}</button>`;
-}
+};
 
 $("paginas").onclick = evento => {
   const botao = evento.target.closest("button");

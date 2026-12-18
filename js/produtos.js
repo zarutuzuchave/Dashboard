@@ -2,6 +2,8 @@
 // Carrega os produtos e atualiza os filtros da página.
 const carregar = async () => {
   $("atualizar").disabled = true;
+  $("atualizar").setAttribute("aria-busy", "true");
+  document.body.classList.add("carregando");
   $("aviso").hidden = true;
   $("hora").textContent = "Lendo planilha…";
   try {
@@ -37,6 +39,8 @@ const carregar = async () => {
     $("hora").textContent = atualizado ? "Falha ao atualizar. Dados anteriores em exibição." : "Dados indisponíveis";
   } finally {
     $("atualizar").disabled = false;
+    $("atualizar").removeAttribute("aria-busy");
+    document.body.classList.remove("carregando");
   }
 }
 
