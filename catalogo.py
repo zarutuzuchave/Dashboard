@@ -23,7 +23,7 @@ DADOS = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) e
 ORIGINAL = "COD_MNM2.xlsx"
 # Apenas a categoria cadastrada é lida. Novas categorias podem usar outro leitor.
 def arquivos_produtos(raiz):
-    pasta = raiz / "planilhas" / "produtos"
+    pasta = raiz / "planilhas"
     arquivos = {}
     if pasta.is_dir() and not pasta.is_symlink():
         for arquivo in sorted(pasta.iterdir(), key=lambda p: p.name.casefold()):
