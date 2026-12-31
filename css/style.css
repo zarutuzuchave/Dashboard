@@ -1,6 +1,12 @@
+/* ==========================================================================
+   1. VARIÁVEIS E TEMA
+   ========================================================================== */
 :root {
   color-scheme: dark;
   --fundo: #06152b;
+  --fundo-card: #091f3cdb;
+  --fundo-topo: #07162bf5;
+  --fundo-dialog: #0b203b;
   --card: rgba(8, 24, 48, .10);
   --texto: #f4f7fc;
   --secundario: #d3deed;
@@ -15,6 +21,7 @@
   --ativo: #ff6673;
   --selecao: rgba(238, 34, 58, .24);
   --sombra: 0 16px 42px rgba(0, 0, 0, .24), 0 2px 8px rgba(0, 0, 0, .16);
+  --sombra-card: 0 8px 24px rgba(3, 14, 33, .1), inset 0 1px 0 var(--vidro-reflexo);
   --vidro-reflexo: rgba(225, 238, 255, .24);
   --serie1: var(--vermelho);
   --serie2: #5086f6;
@@ -23,11 +30,16 @@
   --serie5: #a91430;
 }
 
+/* ==========================================================================
+   2. RESET E BASE
+   ========================================================================== */
 * { box-sizing: border-box }
 [hidden] { display: none !important }
+#relatorio { display: none }
+
 body {
   margin: 0;
-  background: var(--fundo);
+  background-color: var(--fundo);
   background-image:
     linear-gradient(rgba(5, 17, 38, .14), rgba(5, 17, 38, .14)),
     url("/assets/wallpaper.jpg");
@@ -37,18 +49,21 @@ body {
   background-attachment: fixed;
   color: var(--texto);
   font: 14px/1.45 Inter, "Segoe UI", system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
 }
+
 @supports (backdrop-filter: blur(1px)) {
   .card, .topo, .botao, select, .busca, dialog {
     -webkit-backdrop-filter: blur(22px) brightness(.35) saturate(145%);
     backdrop-filter: blur(22px) brightness(.35) saturate(145%);
   }
 }
+
 h1, h2, p { margin: 0 }
-h1 { font-size: 29px; letter-spacing: -1px; line-height: 1.25 }
+h1 { font-size: 29px; letter-spacing: -1.2px; line-height: 1.25 }
 h2 { font-size: 17px; letter-spacing: -.45px; font-weight: 650 }
+
 button, input, select { color: inherit; font: inherit; min-width: 0 }
 button, a, select { cursor: pointer; -webkit-tap-highlight-color: transparent }
 button, a {
@@ -56,16 +71,17 @@ button, a {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  text-decoration: none;
   padding: 0;
   background: none;
   border: 0;
   color: inherit;
+  text-decoration: none;
   transition: background .16s, color .16s, border-color .16s, transform .16s;
 }
 button:active:not(:disabled) { transform: translateY(1px) }
 button:disabled { opacity: .55; cursor: default }
 :focus-visible { outline: 3px solid #5086f68c; outline-offset: 2px }
+
 svg {
   width: 18px;
   height: 18px;
@@ -77,7 +93,13 @@ svg {
   stroke-linejoin: round;
 }
 .mini { width: 15px; height: 15px }
+
+/* ==========================================================================
+   3. LAYOUT E UTILITÁRIOS
+   ========================================================================== */
 .limite { width: min(1500px, 94%); margin-inline: auto }
+main { padding-block: 30px 44px }
+
 .linha, .barra, .cabecalho, .ferramentas, .rodape {
   display: flex;
   align-items: center;
@@ -89,32 +111,72 @@ svg {
   align-items: center;
   gap: 10px;
 }
+.cabecalho, .rodape, .extras, .cabecalho .acoes { flex-wrap: wrap }
+.cabecalho { padding-bottom: 2px }
+.top-fixo { color: var(--secundario); font-size: 13px; font-weight: 600; white-space: nowrap }
 
-.topo { position:sticky; top:0; z-index:20; background:#07162bf5; border-bottom:1px solid var(--linha) }
-.barra { height:68px; gap:32px }
-.marca img { width:42px; height:42px; object-fit:cover; border-radius:11px }
-nav { height:100%; gap:6px }
-nav a { position:relative; height:100%; padding-inline:14px; font-weight:550; color:var(--secundario); white-space:nowrap }
-nav a:hover, nav a[aria-current] { color:white }
-nav a:hover { background:var(--claro) }
-nav a[aria-current]::after {
-  content:""; position:absolute; inset:auto 10px -1px; height:3px;
-  background:var(--vermelho); border-radius:3px 3px 0 0;
+/* Rolagem oculta mantendo funcionalidade */
+.rolagem, dialog {
+  overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-.utilidades { margin-left:auto }
-.seletor-base { display:flex; gap:7px; align-items:center; min-width:0 }
-.seletor-base svg { color:#26c390 }
-#bases { max-width:min(23vw,260px); min-width:0; text-overflow:ellipsis; font-size:13px }
-.utilidades { min-width:0; gap:4px }
-#fonte:hover { color:white }
-.origem-produto { display:block; color:var(--suave); font-size:11px; margin-top:4px; overflow-wrap:anywhere }
-#aviso { white-space:pre-line; overflow-wrap:anywhere }
+.rolagem::-webkit-scrollbar, dialog::-webkit-scrollbar { display: none }
+
+/* ==========================================================================
+   4. TOPO E NAVEGAÇÃO
+   ========================================================================== */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--fundo-topo);
+  border-bottom: 1px solid var(--linha);
+}
+.barra { height: 68px; gap: 32px }
+.marca img { width: 42px; height: 42px; object-fit: cover; border-radius: 11px }
+
+nav { height: 100%; gap: 6px }
+nav a {
+  position: relative;
+  height: 100%;
+  padding-inline: 14px;
+  font-weight: 550;
+  color: var(--secundario);
+  white-space: nowrap;
+}
+nav a:hover, nav a[aria-current] { color: #fff }
+nav a:hover { background: var(--claro) }
+nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 10px -1px;
+  height: 3px;
+  background: var(--vermelho);
+  border-radius: 3px 3px 0 0;
+}
+nav a[aria-current] svg,
+nav a:hover svg,
+#ativos button svg,
+#filtrar[aria-expanded=true] svg { color: var(--ativo) }
+
+.utilidades { margin-left: auto; min-width: 0; gap: 4px }
+.seletor-base { display: flex; gap: 7px; align-items: center; min-width: 0 }
+.seletor-base svg { color: #26c390 }
+#bases { max-width: min(23vw, 260px); min-width: 0; text-overflow: ellipsis; font-size: 13px }
+#fonte:hover { color: #fff }
+
 .icone { color: var(--secundario); width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0 }
 .icone:hover { background: var(--etiqueta); color: var(--texto) }
-main { padding-block: 30px 44px }
+
 .origem { gap: 7px; margin-top: 8px; color: var(--secundario); font-size: 13px }
 .origem svg { width: 16px; height: 16px; color: var(--suave) }
+.origem-produto { display: block; color: var(--suave); font-size: 11px; margin-top: 4px; overflow-wrap: anywhere }
 .ponto { width: 3px; height: 3px; background: var(--suave); border-radius: 50%; margin-inline: 5px }
+
+/* ==========================================================================
+   5. BOTÕES, CAMPOS E FILTROS
+   ========================================================================== */
 .botao, select, .busca {
   background: var(--card);
   border: 1px solid var(--borda);
@@ -127,12 +189,39 @@ main { padding-block: 30px 44px }
 }
 .botao { box-shadow: var(--sombra); white-space: nowrap }
 .botao:hover:enabled, select:hover { background: var(--claro); border-color: var(--suave) }
-.principal { background: var(--acao); border-color: var(--acao); color: white; font-weight: 650 }
+
+.principal, .botao.vermelho {
+  background: var(--acao);
+  color: #fff;
+  font-weight: 650;
+  border-color: var(--acao);
+}
+.botao.vermelho { border-color: #e53a49 }
 .principal:hover:enabled { background: var(--acao-hover); border-color: var(--acao-hover) }
-.cabecalho h1 { letter-spacing: -1.2px }
-.cabecalho { padding-bottom: 2px }
+.botao.vermelho:hover:enabled { background: var(--acao-hover); border-color: #ff6371 }
+
+/* Botão secundário padrão (atalhos, paginação manual, listas) */
+.atalhos button, #ir button, #adicionar, #novaLista, #excluirLista, #destino {
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: #102643;
+  border: 1px solid var(--linha);
+  font-size: 13px;
+  color: var(--texto);
+  transition: background .15s, border-color .15s;
+}
+.atalhos button:hover, .atalhos [aria-pressed=true], #ir button:hover {
+  color: #fff;
+  border-color: var(--ativo);
+}
+.atalhos, #ir { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+.atalhos { margin: 12px 0; justify-content: flex-end }
+#escolhas { justify-content: flex-start }
+#destino { width: 75px }
+
+/* Estado de atualização */
 #atualizar:disabled {
-  color: white;
+  color: #fff;
   background: var(--selecao);
   border-color: var(--ativo);
   cursor: progress;
@@ -140,14 +229,35 @@ main { padding-block: 30px 44px }
 #atualizar:disabled svg { animation: giro .75s linear infinite }
 #atualizar[aria-busy=true] { position: relative }
 #atualizar[aria-busy=true]::after {
-  content: ""; width: 5px; height: 5px; border-radius: 50%;
-  background: var(--ativo); box-shadow: 9px 0 var(--ativo), 18px 0 var(--ativo);
-  opacity: .55; margin-right: 18px;
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ativo);
+  box-shadow: 9px 0 var(--ativo), 18px 0 var(--ativo);
+  opacity: .55;
+  margin-right: 18px;
   animation: carregar-pontos .9s ease-in-out infinite alternate;
 }
-#aviso { background: var(--selecao); padding: 16px; border-left: 3px solid var(--vermelho); margin-top: 18px }
+
+/* Avisos e filtros ativos */
+#aviso {
+  background: var(--selecao);
+  padding: 16px;
+  border-left: 3px solid var(--vermelho);
+  margin-top: 18px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
 #ativos { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 18px }
-#ativos button { color: white; font-size: 13px; border-radius: 8px; padding: 6px 9px; font-weight: 550; overflow-wrap: anywhere }
+#ativos button {
+  color: #fff;
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
 #ativos button:not(:last-child) {
   background: var(--selecao);
   border: 1px solid color-mix(in srgb, var(--ativo) 28%, var(--borda));
@@ -158,14 +268,12 @@ main { padding-block: 30px 44px }
 #filtrar[aria-expanded=true], #filtrar:has(#nFiltros:not([hidden])) {
   border-color: var(--ativo);
   background: var(--selecao);
-  color: white;
+  color: #fff;
 }
 
-@keyframes carregar-pontos {
-  from { opacity: .35 }
-  to { opacity: .9 }
-}
-
+/* ==========================================================================
+   6. CARDS E MÉTRICAS
+   ========================================================================== */
 .card {
   background: var(--card);
   border: 1px solid var(--borda);
@@ -173,49 +281,84 @@ main { padding-block: 30px 44px }
   box-shadow: var(--sombra), inset 0 1px 0 var(--vidro-reflexo);
   min-width: 0;
 }
-.graficos { display:grid; gap:18px }
-.metricas { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:20px 0 16px; padding:14px 20px; background:#091c35e6; border-radius:12px }
-.metrica h2, .rotulo { display:block; font-size:13px; color:var(--secundario); font-weight:500 }
-.metrica strong { display:block; margin-top:3px; font-size:26px; line-height:1.15; font-weight:650 }
-#repeticoes { display:block; text-align:left }
-#repeticoes:hover .rotulo, #repeticoes[aria-pressed=true] .rotulo { color: white; text-decoration:underline }
-#repeticoes[aria-pressed=true] strong { color: white }
-body.carregando .metrica strong { opacity:.55 }
+.card.grafico, .card.tabela {
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra-card);
+}
 
-/* Gráficos */
-.graficos { margin-top: 20px; grid-template-columns: 1.42fr 1fr }
+.metricas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 16px;
+  padding: 14px 20px;
+  background: #091c35e6;
+  border-radius: 12px;
+}
+.metrica h2, .rotulo { display: block; font-size: 13px; color: var(--secundario); font-weight: 500 }
+.metrica strong { display: block; margin-top: 3px; font-size: 26px; line-height: 1.15; font-weight: 650 }
+#repeticoes { display: block; text-align: left }
+#repeticoes:hover .rotulo, #repeticoes[aria-pressed=true] .rotulo {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--vermelho);
+}
+#repeticoes[aria-pressed=true] strong { color: #fff }
+body.carregando .metrica strong { opacity: .55 }
+
+/* ==========================================================================
+   7. GRÁFICOS
+   ========================================================================== */
+.graficos { display: grid; gap: 18px; margin-top: 20px; grid-template-columns: 1.42fr 1fr }
 .grafico { padding: 19px 22px 21px; position: relative }
-.card.grafico { border: 1px solid var(--borda); box-shadow: 0 8px 24px rgba(3, 14, 33, .1), inset 0 1px 0 var(--vidro-reflexo); }
 .grafico .linha { height: 33px; margin-bottom: 14px }
 .grafico h2 { gap: 7px }
+
 .ajuda { color: var(--suave); border-radius: 50% }
 .ajuda svg { width: 16px; height: 16px }
-.ajuda:hover { color: white }
-.rolagem { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--borda) transparent }
+.ajuda:hover { color: #fff }
+
 #barras, .distribuicao { height: 215px }
 #barras { position: relative; min-width: calc(34px + var(--barras, 0) * 62px) }
 .grade, .colunas { position: absolute; inset: 25px 0 31px 34px }
 .grade div { position: absolute; width: 100%; border-top: 1px dashed var(--borda) }
 .grade div:first-child { border-top: 1px solid var(--borda) }
 .grade span { position: absolute; right: calc(100% + 10px); transform: translateY(-53%); font-size: 11px; color: var(--suave) }
+
 .colunas { display: flex; justify-content: space-around }
 .coluna { position: relative; align-items: flex-end; flex: 1; max-width: 120px; height: 100%; border-radius: 5px }
 .coluna:hover, .coluna:focus-visible { background: var(--selecao) }
 .coluna[aria-pressed=true] { background: var(--selecao); box-shadow: inset 0 0 0 1px var(--ativo) }
 .coluna:focus-visible { outline-offset: -2px }
 .coluna b {
-  display: block; height: var(--valor); width: 60%; max-width: 49px; min-height: 2px; position: relative;
+  display: block;
+  position: relative;
+  height: var(--valor);
+  width: 60%;
+  max-width: 49px;
+  min-height: 2px;
   background: linear-gradient(var(--vermelho), #d71933);
-  border-radius: 6px 6px 0 0; animation: barra .42s ease-out; transform-origin: bottom;
+  border-radius: 6px 6px 0 0;
+  transform-origin: bottom;
+  animation: barra .42s ease-out;
 }
 .coluna:hover b { background: var(--vermelho) }
 .coluna[aria-pressed=true] b { background: var(--ativo) }
 .coluna b span { position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 650 }
 .coluna small {
-  position: absolute; top: calc(100% + 11px); max-width: 100%; color: var(--secundario);
-  font-size: 11.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  position: absolute;
+  top: calc(100% + 11px);
+  max-width: 100%;
+  color: var(--texto);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.distribuicao { display: flex; align-items: center; gap: clamp(18px,2.3vw,40px) }
+
+.distribuicao { display: flex; align-items: center; gap: clamp(18px, 2.3vw, 40px) }
 .anel { width: 42%; max-width: 192px; position: relative; aspect-ratio: 1; display: grid; place-items: center; flex: none }
 #rosca { width: 100%; height: 100%; position: absolute; overflow: visible; transform: rotate(-90deg); stroke-linecap: butt }
 #rosca circle { stroke-width: 17; transition: opacity .2s, stroke-width .2s }
@@ -225,11 +368,19 @@ body.carregando .metrica strong { opacity:.55 }
 .anel div { text-align: center; pointer-events: none }
 .anel strong { font-size: 27px; font-weight: 700; letter-spacing: -1px; line-height: 1.2 }
 .anel span { display: block; color: var(--secundario); font-size: 13px; margin-top: 2px }
+
 #legenda { flex: 1; min-width: 0 }
 #legenda button {
-  display: grid; grid-template-columns: 10px 1fr auto 47px;
-  align-items: center; font-size: 13px; width: 100%; padding: 9px 4px; gap: 9px;
-  border-radius: 6px; text-align: left; white-space: nowrap;
+  display: grid;
+  grid-template-columns: 10px 1fr auto 47px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 4px;
+  gap: 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
 }
 #legenda button:hover:enabled { background: var(--claro) }
 #legenda button[aria-pressed=true] { background: var(--selecao); font-weight: 650 }
@@ -237,123 +388,146 @@ body.carregando .metrica strong { opacity:.55 }
 #legenda span { color: var(--secundario) }
 #legenda b { font-weight: 650 }
 #legenda small { color: var(--suave); font-size: 12px; text-align: right }
+
 .vazio { display: grid; place-content: center; text-align: center; color: var(--secundario); padding: 35px 15px; gap: 8px }
 #barras .vazio { position: absolute; inset: 0 }
 
-/* Consulta e paginação */
-.tabela { margin-top: 20px; overflow: hidden; border: 1px solid var(--borda); border-radius: 10px; box-shadow: 0 8px 24px rgba(3, 14, 33, .1), inset 0 1px 0 var(--vidro-reflexo) }
+/* ==========================================================================
+   8. TABELA, BUSCA E PAGINAÇÃO
+   ========================================================================== */
+.tabela { margin-top: 20px; overflow: hidden; border-radius: 10px }
+.tabela > .rolagem { max-height: 65vh }
 #nomeTabela { scroll-margin-top: 92px }
-#paginas .voltar { display: flex }
 .ferramentas { padding: 18px 22px }
-#contagem, #nFavoritos, #nFiltros { background: var(--etiqueta); color: var(--secundario); padding: 2px 9px; font-weight: 600; font-size: 12px; border-radius: 20px; letter-spacing: 0 }
-#nFavoritos, #nFiltros { background: var(--selecao); color: white; padding-inline: 6px }
-.busca { color: var(--suave); padding-inline: 12px; width: clamp(265px,26vw,380px); font-weight: 400; gap: 9px }
+
+#contagem, #nFavoritos, #nFiltros {
+  background: var(--etiqueta);
+  color: var(--secundario);
+  padding: 2px 9px;
+  font-weight: 600;
+  font-size: 12px;
+  border-radius: 20px;
+}
+#nFavoritos, #nFiltros { background: var(--selecao); color: #fff; padding-inline: 6px }
+
+.busca { color: var(--suave); padding-inline: 12px; width: clamp(265px, 26vw, 380px); font-weight: 400; gap: 9px }
 .busca input { background: none; border: 0; padding: 0; flex: 1; color: var(--texto); height: 100%; outline: none }
 .busca input::placeholder { color: var(--suave) }
 .busca:focus-within { border-color: var(--vermelho); box-shadow: 0 0 0 3px var(--selecao) }
 kbd { padding: 0 6px; font: 12px/19px monospace; background: var(--claro); border: 1px solid var(--borda); border-radius: 5px }
+
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px }
-thead { background: var(--etiqueta); color: var(--texto); border-bottom: 2px solid color-mix(in srgb, var(--borda) 65%, var(--texto)); }
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #132d4d;
+  color: var(--texto);
+  border-bottom: 2px solid color-mix(in srgb, var(--borda) 65%, var(--texto));
+}
 th, td { padding: 10px 14px; border-block: 1px solid var(--linha) }
-th { font-weight: 700; white-space: nowrap; font-size: 12px; height: 46px; text-transform: uppercase; letter-spacing: .35px; }
+th { font-weight: 700; white-space: nowrap; font-size: 12px; height: 46px; text-transform: uppercase; letter-spacing: .35px }
 th:nth-child(4), th:nth-child(5), td:nth-child(4), td:nth-child(5) { text-align: right }
 th:nth-child(4) button, th:nth-child(5) button { justify-content: flex-end; width: 100% }
-td:first-child, td:nth-child(4), td:nth-child(5) { font-variant-numeric: tabular-nums }
-td:first-child { text-align: right }
 th:first-child, td:first-child { padding-left: 23px; width: 16% }
+td:first-child { text-align: right }
 th:nth-child(2) { width: 42% }
 th:last-child, td:last-child { padding-right: 20px; width: 54px }
 th button { gap: 6px }
 th svg { width: 14px; height: 14px; color: var(--suave) }
 th[aria-sort] svg { color: var(--ativo) }
 th[aria-sort=ascending] svg, .voltar { transform: rotate(180deg) }
+
 tbody tr { transition: background .15s }
 tbody tr:nth-child(even) { background: color-mix(in srgb, var(--claro) 88%, var(--card)) }
 tbody tr:hover { background: color-mix(in srgb, var(--selecao) 72%, var(--card)) }
 td { height: 53px; color: var(--secundario) }
 td:nth-child(2) { min-width: 265px }
+
 .produto { text-align: left; font-weight: 500; color: var(--texto); overflow-wrap: anywhere }
-.produto:hover, .codigo:hover, .codigo:hover svg { color: white }
+.produto:hover, .codigo:hover, .codigo:hover svg { color: #fff }
+.produto + .selo { margin-inline-start: 8px }
+.selo { display: inline-block; margin: 3px 5px 0 0; padding: 2px 6px; border-radius: 5px; background: #851d32; color: #fff; font-size: 11px }
 .codigo { font-weight: 600; gap: 10px; color: var(--texto); white-space: nowrap }
 .codigo svg { width: 15px; height: 15px; color: var(--suave) }
+
 .etiqueta { padding: 4px 10px; border-radius: 6px; background: var(--etiqueta); font-size: 12px; font-weight: 500 }
-.etiqueta:hover { color: white; background: var(--selecao) }
+.etiqueta:hover { color: #fff; background: var(--selecao) }
 .favorito { color: var(--suave); width: 30px; height: 30px }
 .favorito:hover, .favorito[aria-pressed=true] { color: var(--vermelho) }
 .favorito[aria-pressed=true] svg { fill: currentColor }
+
 .rodape { color: var(--secundario); font-size: 12px; justify-content: flex-end; padding: 15px 22px; gap: 24px }
 .rodape label { margin-right: auto }
 #paginas { gap: 4px }
+#paginas .voltar { display: flex }
 #paginas button { width: 31px; height: 31px; border-radius: 7px }
 #paginas button:hover:enabled { background: var(--etiqueta) }
-#paginas button[aria-current] { color: white; background: var(--selecao); font-weight: 650 }
+#paginas button[aria-current] { color: #fff; background: var(--selecao); font-weight: 650 }
 
+/* Extras e auditoria */
+.extras { display: flex; align-items: center; gap: 16px; padding: 4px 22px 20px; font-size: 13px }
+.extras label { display: flex; align-items: center; gap: 14px; min-width: 0 }
+.extras select { min-width: 132px; max-width: 190px }
+.atalhos select { max-width: 190px }
+.extras button { min-height: 40px }
+summary { cursor: pointer; padding: 6px 0; font-weight: 650 }
+#grupo { background: var(--fundo); color: var(--texto); padding: 11px; border: 1px solid var(--borda); border-radius: 8px }
+#auditoria { padding: 18px; margin-top: 16px }
+#auditoria p { margin-top: 8px; color: var(--secundario); font-size: 14px }
+#balanco { font-weight: 650 }
 
-.extras, .cabecalho .acoes { display:flex; flex-wrap:wrap; gap:10px; align-items:center }
-.extras { gap:16px; padding:4px 22px 20px; font-size:13px }
-.extras label { display:flex; align-items:center; gap:14px; min-width:0 }
-.extras select { min-width:132px }
-.extras button { min-height:40px }
-#grupo { background:var(--fundo); color:var(--texto); padding:11px; border:1px solid var(--borda); border-radius:8px }
-#auditoria { padding:18px; margin-top:16px }
-#auditoria p { margin-top:8px; color:var(--secundario); font-size:14px }
-#balanco { font-weight:650 }
-dialog[open] { background:var(--fundo) }
-
-/* Janelas e mensagens */
-dialog { background: var(--card); border: 1px solid var(--borda); color: var(--texto); border-radius: 17px; padding: 24px; width: min(440px,92%); box-shadow: 0 20px 70px #0d17312e, inset 0 1px 0 var(--vidro-reflexo) }
-dialog[open] { animation: entrar .18s }
+/* ==========================================================================
+   9. JANELAS (DIALOG), DICAS E MENSAGENS
+   ========================================================================== */
+dialog {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  border-radius: 17px;
+  padding: 24px;
+  width: min(440px, 92%);
+  max-height: 88dvh;
+  box-shadow: 0 20px 70px #0d17312e, inset 0 1px 0 var(--vidro-reflexo);
+}
+dialog[open] { background: var(--fundo-dialog); animation: entrar .17s ease-out }
 dialog::backdrop { background: #0e172969; backdrop-filter: blur(3px) }
 dialog h2 { font-size: 20px }
 dialog label { display: grid; gap: 5px; margin-block: 16px; font-size: 13px; color: var(--secundario) }
 dialog .acoes { margin-top: 22px; justify-content: end }
 dialog p { margin: 14px 0; color: var(--secundario); overflow-wrap: anywhere }
 dialog p strong { color: var(--texto) }
+
 dl { margin: 16px 0; display: grid; grid-template-columns: auto 1fr; gap: 13px; border-block: 1px solid var(--borda); padding: 16px 0 }
 dt { color: var(--secundario) }
 dd { text-align: right; margin: 0; font-weight: 550; overflow-wrap: anywhere }
-#dica, #mensagem { position: fixed; z-index: 10; max-width: min(285px,92vw); background: #202d40; color: #fff; border-radius: 9px; font-size: 12px; padding: 10px 13px; box-shadow: 0 4px 20px #0002; pointer-events: none }
-#mensagem { left: 50%; transform: translateX(-50%); bottom: 25px; font-size: 14px; animation: entrar .2s }
+
+#dica, #mensagem {
+  position: fixed;
+  z-index: 10;
+  max-width: min(285px, 92vw);
+  background: #202d40;
+  color: #fff;
+  border-radius: 9px;
+  font-size: 12px;
+  padding: 10px 13px;
+  box-shadow: 0 4px 20px #0002;
+  pointer-events: none;
+}
+#mensagem { left: 50%; transform: translateX(-50%); bottom: 25px; font-size: 14px; animation: entrar .14s ease-out }
+.selo { animation: entrar .14s ease-out }
+
+/* ==========================================================================
+   10. ANIMAÇÕES E ACESSIBILIDADE
+   ========================================================================== */
 @keyframes giro { to { transform: rotate(360deg) } }
 @keyframes entrar { from { opacity: 0 } }
 @keyframes barra { from { transform: scaleY(.08) } }
+@keyframes carregar-pontos {
+  from { opacity: .35 }
+  to { opacity: .9 }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important }
 }
-
-.atalhos, #ir { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
-.atalhos { margin:12px 0; justify-content:flex-end }
-.atalhos button, #ir button, #adicionar, #novaLista, #excluirLista, #destino {
-  padding:8px 12px; border-radius:9px; background:#102643; border:1px solid var(--linha);
-  font-size:13px; color:var(--texto); transition:background .15s, border-color .15s
-}
-.atalhos button:hover, .atalhos [aria-pressed=true], #ir button:hover { color: white; border-color:var(--ativo) }
-#escolhas { justify-content:flex-start }
-summary { cursor:pointer; padding:6px 0; font-weight:650 }
-.tabela > .rolagem { max-height:65vh; overflow:auto }
-.tabela thead { position:sticky; top:0; z-index:2; background:#132d4d }
-#destino { width:75px }
-.rodape, .cabecalho, .extras { flex-wrap:wrap }
-.extras select, .atalhos select { max-width:190px }
-.produto + .selo { margin-inline-start: 8px }
-.selo { display:inline-block; margin:3px 5px 0 0; padding:2px 6px; border-radius:5px; background:#851d32; color:white; font-size:11px }
-dialog { max-height:88dvh; overflow:auto }
-dialog[open] { background:#0b203b }
-#relatorio { display:none }
-.card.grafico,.card.tabela { background:#091f3cdb }
-.coluna small { color:var(--texto) }
-@media(prefers-reduced-motion:no-preference) {
-  dialog[open] { animation:entrar .17s ease-out }
-  .selo, #mensagem { animation:entrar .14s ease-out }
-}
-
-.botao.vermelho { background:var(--acao); border-color:#e53a49; color:white; font-weight:650 }
-.botao.vermelho:hover:enabled { background:var(--acao-hover); border-color:#ff6371 }
-.top-fixo { color:var(--secundario); font-size:13px; font-weight:600; white-space:nowrap }
-
-nav a[aria-current] svg, nav a:hover svg, #ativos button svg, #filtrar[aria-expanded=true] svg { color:var(--ativo) }
-#repeticoes[aria-pressed=true] .rotulo { text-decoration-color:var(--vermelho) }
-
-/* Oculta a barra visual mantendo a rolagem por mouse, trackpad e toque. */
-.rolagem, .tabela > .rolagem, dialog { scrollbar-width:none; -ms-overflow-style:none }
-.rolagem::-webkit-scrollbar, .tabela > .rolagem::-webkit-scrollbar, dialog::-webkit-scrollbar { display:none }
