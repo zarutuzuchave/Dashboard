@@ -1,95 +1,173 @@
-"""Dashboard local do catálogo MNM. Inicie com python app.py."""
+import json
+import sys
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 
-import asyncio
-import importlib
-from collections import Counter
-from pathlib import Path
+from threading import Lock
 from zipfile import BadZipFile
 
-try:
-    load_workbook = importlib.import_module("openpyxl").load_workbook
-    web = importlib.import_module("aiohttp.web")
-except ModuleNotFoundError as erro:
-    dependencia = erro.name or "openpyxl/aiohttp"
-    raise SystemExit(
-        f"Dependência ausente: {dependencia}. Instale com: "
-        "python -m pip install openpyxl aiohttp"
-    ) from erro
+from catalogo import (ABA, DADOS, ORIGINAL, PASTA, arquivos_produtos,
+                      classificar, criar_excel, ler_produtos)
 
-PASTA = Path(__file__).resolve().parent
-PLANILHA = PASTA / "COD_MNM2.xlsx"
-ABA = "PRODUTOS"
-LINHA_CABECALHO = 5
-COLUNAS = {"Produto": "produto", "Código": "codigo", "Depósito": "deposito"}
+TIPOS = {".svg": "image/svg+xml", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+         ".jpeg": "image/jpeg", ".jpg": "image/jpeg"}
+EXCEL = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+# Publica somente os recursos da interface, sem expor a pasta do projeto.
+RECURSOS = {}
+for pasta in ("js", "css", "assets"):
+    for caminho in (PASTA / pasta).iterdir():
+        if caminho.suffix in TIPOS and caminho.is_file() and not caminho.is_symlink():
+            RECURSOS[f"/{pasta}/{caminho.name}"] = caminho
 
-def ler_produtos():
-    planilha = load_workbook(PLANILHA, read_only=True, data_only=True)
+
+_lock = Lock()
+_cache = {}
+
+
+def versao_arquivo(arquivo):
+    info = arquivo.stat()
+    return f"{info.st_mtime_ns}-{info.st_size}-{info.st_ino}"
+
+
+def catalogo(arquivo, forcar=False):
+    with _lock:
+        versao = versao_arquivo(arquivo)
+        if forcar or arquivo not in _cache or _cache[arquivo][0] != versao:
+            produtos = ler_produtos(arquivo)
+            if versao_arquivo(arquivo) != versao:
+                raise OSError("Arquivo alterado durante a leitura")
+            _cache[arquivo] = versao, produtos
+        return _cache[arquivo]
+
+
+def api_produtos(forcar=False, base=""):
     try:
-        if ABA not in planilha.sheetnames:
-            raise ValueError(f"A aba {ABA} não existe.")
-        folha = planilha[ABA]
-        cabecalhos = [celula.value for celula in folha[LINHA_CABECALHO]]
-        indices = {}
-        for titulo in COLUNAS:
-            if titulo not in cabecalhos:
-                raise ValueError(f"Título ausente: {titulo}")
-            indices[titulo] = cabecalhos.index(titulo)
+        arquivos = arquivos_produtos(DADOS)
+    except OSError:
+        return 422, {"erro": "Não foi possível acessar planilhas/produtos."}
+    with _lock:
+        for antigo in set(_cache).difference(arquivos.values()):
+            del _cache[antigo]
+    resposta = {"bases": list(arquivos), "aba": ABA, "avisos": [], "incluidas": []}
+    if not arquivos:
+        return 422, dict(resposta, erro=f"Coloque {ORIGINAL} na pasta do programa ou um .xlsx em planilhas/produtos.")
+    if base and base != "*" and base not in arquivos:
+        return 404, dict(resposta, erro="Base não encontrada. Selecione outra planilha.")
+    nomes = list(arquivos)
+    if not base and ORIGINAL in nomes:
+        nomes.remove(ORIGINAL)
+        nomes.insert(0, ORIGINAL)
+    if base and base != "*":
+        nomes = [base]
+    produtos = []
+    versoes = {}
+    for nome in nomes:
+        try:
+            versao, linhas = catalogo(arquivos[nome], forcar)
+        except PermissionError:
+            motivo = "Sem acesso. Feche o arquivo no Excel e tente novamente."
+        except ValueError as exc:
+            motivo = str(exc)
+        except Exception:
+            # Uma pasta de trabalho danificada não deve interromper as demais.
+            motivo = "Não foi possível ler o arquivo. Confira o formato .xlsx e clique em Atualizar."
+        else:
+            versoes[nome] = versao
+            resposta["incluidas"].append(nome)
+            # A classificação consolidada nunca modifica as linhas do cache.
+            produtos.extend(dict(linha, origem=nome) for linha in linhas)
+            if base != "*":
+                break
+            continue
+        resposta["avisos"].append(f"{nome} — {motivo}")
+    if not versoes:
+        return 422, dict(resposta, erro=" ".join(resposta["avisos"]))
+    selecionada = "*" if base == "*" else next(iter(versoes))
+    return 200, dict(resposta, base=selecionada, produtos=classificar(produtos),
+                     versao=versoes.get(selecionada), arquivo="Todas as bases" if base == "*" else selecionada)
 
-        dados = []
-        for numero_linha, valores in enumerate(
-            folha.iter_rows(min_row=LINHA_CABECALHO + 1, values_only=True),
-            start=LINHA_CABECALHO + 1,
-        ):
-            registro = {
-                COLUNAS[titulo]: str(valores[indice] if indice < len(valores) and valores[indice] is not None else "").strip()
-                for titulo, indice in indices.items()
-            }
-            if any(registro[coluna] for coluna in COLUNAS.values()):
-                registro["linha"] = numero_linha
-                dados.append(registro)
-    finally:
-        planilha.close()
 
-    nomes = [registro["produto"].upper() for registro in dados]
-    grupos = [nome.split(maxsplit=1)[0] if nome else "" for nome in nomes]
-    contagem_grupos = Counter(grupo for grupo in grupos if grupo)
-    contagem_nomes = Counter(nome for nome in nomes if nome)
-    for registro, nome, grupo in zip(dados, nomes, grupos):
-        registro["grupo"] = grupo
-        registro["tamanho"] = contagem_grupos.get(grupo, 0)
-        registro["repetida"] = bool(nome) and contagem_nomes[nome] > 1
-    return dados
-
-
-async def api_produtos(request):
+def exportar_excel(pedido):
     try:
-        produtos = await asyncio.to_thread(ler_produtos)
-    except FileNotFoundError:
-        erro = f"Coloque {PLANILHA.name} na mesma pasta de app.py e clique em Atualizar."
-    except PermissionError:
-        erro = "Não foi possível abrir a planilha. Feche o arquivo no Excel e tente novamente."
-    except (ValueError, KeyError):
-        erro = (f"Confira a aba {ABA} e os títulos da linha {LINHA_CABECALHO} "
-                "(Produto, Código e Depósito).")
-    except (BadZipFile, OSError):
-        erro = "Não foi possível ler a planilha. Salve um arquivo .xlsx válido e tente novamente."
-    else:
-        return web.json_response(
-            {"arquivo": PLANILHA.name, "aba": ABA, "produtos": produtos},
-            headers={"Cache-Control": "no-store"}
-        )
-    return web.json_response({"erro": erro}, status=422)
+        nome = pedido.get("base", ORIGINAL) if isinstance(pedido, dict) else ORIGINAL
+        if nome == "*":
+            return 422, "Escolha uma base individual para exportar o Excel."
+        versao, linhas_base = catalogo(arquivos_produtos(DADOS)[nome])
+        produtos = classificar([dict(p) for p in linhas_base])
+        if pedido["versao"] != versao:
+            return 409, "Planilha alterada. Atualize antes de exportar."
+        por_linha = {p["linha"]: p for p in produtos}
+        linhas = pedido["linhas"]
+        if not isinstance(linhas, list) or not linhas or len(linhas) > len(produtos):
+            raise ValueError
+        if any(type(n) is not int for n in linhas):
+            raise ValueError
+        selecao = [por_linha[n] for n in linhas]
+    except (KeyError, TypeError, ValueError, OSError, BadZipFile):
+        return 422, "Confira a planilha e atualize a seleção."
+    return 200, criar_excel(selecao)
 
 
-async def pagina(request):
-    # Só os três arquivos da interface ficam acessíveis pelo navegador.
-    return web.FileResponse(PASTA / (request.path[1:] or "index.html"))
+class Painel(BaseHTTPRequestHandler):
+    timeout = 30
 
+    def responder(self, status, corpo, tipo="text/plain; charset=utf-8"):
+        if isinstance(corpo, str):
+            corpo = corpo.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", tipo)
+        self.send_header("Content-Length", str(len(corpo)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(corpo)
 
-app = web.Application()
-app.router.add_get("/api/produtos", api_produtos)
-for rota in ("/", "/index.html", "/style.css", "/script.js"):
-    app.router.add_get(rota, pagina)
+    def do_GET(self):
+        url = urlsplit(self.path)
+        if url.path in ("/", "/index.html"):
+            self.responder(200, (PASTA / "index.html").read_bytes(), "text/html; charset=utf-8")
+        elif url.path == "/api/produtos":
+            parametros = parse_qs(url.query)
+            status, dados = api_produtos(parametros.get("reler") == ["1"],
+                                          parametros.get("base", [""])[0])
+            self.responder(status, json.dumps(dados, ensure_ascii=False), "application/json")
+        elif url.path in RECURSOS:
+            arquivo = RECURSOS[url.path]
+            self.responder(200, arquivo.read_bytes(), TIPOS[arquivo.suffix])
+        else:
+            self.send_error(405 if url.path == "/api/excel" else 404)
+
+    do_HEAD = do_GET
+
+    def do_POST(self):
+        if urlsplit(self.path).path != "/api/excel":
+            return self.send_error(404)
+        if self.headers.get_content_type() != "application/json":
+            return self.send_error(415)
+        try:
+            tamanho = int(self.headers.get("Content-Length", "0"))
+            if tamanho > 1024 * 1024:
+                return self.send_error(413)
+            if tamanho <= 0:
+                raise ValueError
+            pedido = json.loads(self.rfile.read(tamanho))
+        except (ValueError, RecursionError):
+            return self.responder(400, "Pedido de exportação inválido.")
+        status, corpo = exportar_excel(pedido)
+        if status == 200:
+            self.responder(status, corpo, EXCEL)
+        else:
+            self.responder(status, corpo)
+
 
 if __name__ == "__main__":
-    web.run_app(app, host="127.0.0.1", port=5000)
+    with ThreadingHTTPServer(("127.0.0.1", 5000), Painel) as servidor:
+        endereco = "http://127.0.0.1:5000"
+        print(f"Dashboard em {endereco}  |  Ctrl+C para encerrar", flush=True)
+        if "--abrir" in sys.argv or (getattr(sys, "frozen", False) and "--sem-navegador" not in sys.argv):
+            webbrowser.open(endereco)
+        try:
+            servidor.serve_forever()
+        except KeyboardInterrupt:
+            pass

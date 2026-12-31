@@ -1,0 +1,156 @@
+/* ==========================================================================
+   11. RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .limite { width: 94% }
+  .graficos { grid-template-columns: 1.32fr 1fr; gap: 12px }
+  .grafico { padding-inline: 16px }
+  .distribuicao { gap: 14px }
+  #legenda button { gap: 7px; font-size: 12px }
+  .coluna small { font-size: 10.5px }
+}
+
+@media (max-width: 980px) {
+  .barra { gap: 12px }
+  nav a { padding-inline: 8px; gap: 5px; font-size: 13px }
+  .graficos { grid-template-columns: 1fr }
+  .grafico { padding-inline: 22px }
+  .grafico + .grafico .linha { margin-bottom: 2px }
+  .distribuicao { justify-content: center; gap: 9% }
+  #legenda { max-width: 320px }
+  #legenda button, .coluna small { font-size: 13px }
+  .ferramentas, .rodape { padding-inline: 16px }
+  th, td { padding-inline: 10px }
+}
+
+@media (max-width: 920px) {
+  .metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 14px; gap: 12px 8px; margin: 14px 0 }
+  .metrica h2, .rotulo { font-size: 12px }
+  .metrica strong { font-size: 22px }
+}
+
+@media (max-width: 820px) {
+  .barra { height: auto; flex-wrap: wrap; gap: 4px; padding-top: 8px }
+  .marca img { width: 36px; height: 36px }
+  nav { order: 3; width: 100%; height: 48px; gap: 0 }
+  nav a { flex: 1; justify-content: center; padding-inline: 4px }
+  main { padding-block: 21px 28px }
+  h1 { font-size: 25px }
+  .cabecalho, .ferramentas, .rodape { flex-wrap: wrap; gap: 12px }
+  .busca { width: auto; flex: 1; min-width: 0 }
+  .ferramentas .acoes { flex: 1; min-width: min(385px, 100%) }
+  .coluna small { font-size: 11px }
+  .extras { padding-inline: 14px }
+  #nomeTabela { scroll-margin-top: 135px }
+}
+
+@media (max-width: 620px) {
+  .limite { width: calc(100% - 28px) }
+  .card { border-radius: 12px }
+  main .grafico, .ferramentas { padding: 14px }
+  .graficos, .tabela { margin-top: 12px }
+  h2, .grafico h2 { font-size: 15px }
+  .origem { font-size: 12px }
+  dialog { padding: 18px }
+  kbd { display: none }
+
+  /* Alvos de toque (44px) */
+  button:not(.coluna), select, .busca { min-height: 44px }
+  .botao, .busca, select { height: 44px }
+  .icone, .favorito { width: 44px; height: 44px }
+  .busca, .botao { padding-inline: 10px; gap: 6px; font-size: 12px }
+
+  /* Navegação e cabeçalho */
+  nav { height: 52px; gap: 0; justify-content: space-between }
+  nav a { min-height: 44px; gap: 5px; font-size: 12px }
+  nav svg { width: 16px }
+  .utilidades { gap: 10px }
+  #bases { max-width: min(52vw, 230px); font-size: 12px }
+  .cabecalho { gap: 12px }
+  .cabecalho .acoes { order: 2; width: 100%; gap: 5px }
+  .cabecalho .botao { flex: 1; padding-inline: 8px; font-size: 11px }
+
+  /* Gráficos */
+  .distribuicao { gap: 4%; height: 230px }
+  .anel { width: 39% }
+  .anel strong { font-size: 20px }
+  .anel span { font-size: 11px }
+  #legenda button { gap: 6px; font-size: 11.5px; padding: 9px 0; grid-template-columns: 9px 1fr auto 38px }
+  #legenda small { font-size: 10.5px }
+  #legenda i { width: 8px; height: 8px }
+
+  #barras { min-width: 0; height: max(176px, calc(var(--barras, 0) * 44px)); padding: 0 }
+  .grade { display: none }
+  .colunas { inset: 0 35px 0 78px; flex-direction: column; justify-content: center }
+  .coluna { align-items: center; justify-content: start; max-width: none; height: 44px }
+  .coluna small { top: auto; right: calc(100% + 8px); max-width: 76px }
+  .coluna b { width: var(--valor); height: 15px; min-width: 2px; max-width: none; border-radius: 0 4px 4px 0; transform-origin: left }
+  .coluna b span { bottom: auto; top: 50%; left: calc(100% + 6px); transform: translateY(-50%); font-size: 11px }
+
+  /* Ferramentas, extras e paginação */
+  .ferramentas .acoes { width: 100%; min-width: 100%; gap: 7px }
+  .atalhos { justify-content: flex-start; gap: 5px }
+  .atalhos button { padding: 7px 9px; font-size: 12px }
+  .extras { gap: 12px; padding-bottom: 16px }
+  .extras label { justify-content: space-between; width: 100% }
+  .extras select { min-width: 0; max-width: 55% }
+  .rodape { padding-inline: 12px; border-top: 1px solid var(--linha) }
+  #paginas { width: 100%; flex-wrap: wrap; justify-content: center }
+  #paginas button { width: 44px; min-width: 44px; height: 44px }
+  #ir { gap: 4px }
+
+  /* Tabela em formato de cards */
+  table, thead, tbody { display: block; font-size: 12px }
+  thead tr { display: flex; overflow-x: auto; gap: 16px; padding-inline: 6px }
+  thead th, thead th:first-child, thead th:nth-child(2) { padding: 0; display: flex; width: auto; border: 0 }
+  thead th:last-child { display: none }
+  tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto 44px;
+    gap: 7px 13px;
+    padding: 13px 14px;
+    align-items: center;
+    border-top: 1px solid var(--linha);
+  }
+  tbody td, tbody td:first-child, tbody td:last-child { height: auto; min-width: 0; width: auto; border: 0; padding: 0 }
+  td:first-child { grid-column: 1 / 4; text-align: left }
+  td:nth-child(2) { grid-area: 2 / 1 / 3 / 5; font-size: 13px }
+  td:nth-child(3) { grid-row: 3 }
+  td:nth-child(4) { grid-area: 3 / 2 / 4 / 3 }
+  td:nth-child(4)::before { content: "Depósito " }
+  td:nth-child(5) { grid-area: 3 / 3 / 4 / 5; text-align: right }
+  td:nth-child(5)::before { content: "Linha " }
+  td:last-child { grid-area: 1 / 4 / 2 / 5; justify-self: end }
+  .etiqueta { max-width: 100%; overflow-wrap: anywhere }
+}
+
+@media (max-width: 560px) {
+  nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: auto }
+  nav a { padding: 3px 0; flex-direction: column; gap: 2px; font-size: 11px }
+  nav #nFavoritos { position: absolute; top: 0; right: 0 }
+}
+
+@media (max-width: 390px) {
+  #legenda button { grid-template-columns: 9px 1fr auto }
+  #legenda small { display: none }
+  .distribuicao { gap: 7% }
+  .grafico h2 { font-size: 14px }
+}
+
+/* ==========================================================================
+   12. IMPRESSÃO
+   ========================================================================== */
+@media print {
+  @page { size: A4 landscape; margin: 12mm }
+  html, body { background: #fff !important; color: #000; display: block; margin: 0; padding: 0 }
+  body > :not(#relatorio) { display: none !important }
+  #relatorio { display: block; font: 10pt Arial; color: #000 }
+  #relatorio * { color: #000; background: #fff; box-shadow: none; white-space: normal; overflow-wrap: anywhere }
+  #relatorio table { display: table; width: 100%; margin-top: 12px; table-layout: fixed }
+  #relatorio thead { display: table-header-group }
+  #relatorio tbody { display: table-row-group }
+  #relatorio tr { display: table-row; break-inside: avoid }
+  #relatorio td, #relatorio th { display: table-cell; padding: 5px; border: 1px solid #aaa; text-align: left; font-size: 9pt }
+  #relatorio td::before { content: none }
+  #relatorio .selo { font-style: italic }
+}

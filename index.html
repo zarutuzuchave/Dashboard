@@ -3,54 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Painel de produtos | MNM</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23f76321' d='M1 10 20 0 39 10V30L20 40 1 30Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='3' d='m1 10 19 10 19-10M20 20v20'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <title>Dashboard</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpeg">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsivo.css">
+  <script defer src="/js/main.js"></script>
+  <script defer src="/js/filtros.js"></script>
+  <script defer src="/js/graficos.js"></script>
+  <script defer src="/js/tabela.js"></script>
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" class="icones" aria-hidden="true">
-    <symbol id="painel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
-    <symbol id="caixa" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4"/></symbol>
-    <symbol id="estrela" viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7L12 18.2l-6.3 3.3 1.2-7-5.1-5 7.1-1Z"/></symbol>
-    <symbol id="lua" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
-    <symbol id="sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
-    <symbol id="planilha" viewBox="0 0 24 24"><path d="M5 21h14a1 1 0 0 0 1-1V8l-6-6H5a1 1 0 0 0-1 1v17a1 1 0 0 0 1 1ZM14 2v6h6"/><path d="M8 11h8v6H8zm4 0v6m-4-3h8"/></symbol>
-    <symbol id="baixo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="seta" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-    <symbol id="relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="galpao" viewBox="0 0 24 24"><path d="M2 21V7l10-5 10 5v14H2zm4 0V10h12v11M6 14h12M6 17.5h12"/></symbol>
-    <symbol id="reler" viewBox="0 0 24 24"><path d="M3 4v6h6m12 10v-6h-6M3.4 10A9 9 0 0 1 20 8M20.6 14A9 9 0 0 1 4 16"/></symbol>
-    <symbol id="baixar" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
-    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/></symbol>
-    <symbol id="lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="ajustes" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></symbol>
-    <symbol id="copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
-    <symbol id="ordenar" viewBox="0 0 24 24"><path d="M8 20V4L4 8m12-4v16l4-4"/></symbol>
-    <symbol id="fechar" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-  </svg>
-
   <header class="topo">
     <div class="limite barra">
-      <a class="marca" href="#geral" aria-label="MNM, início">
-        <svg viewBox="0 0 36 38" aria-hidden="true">
-          <path fill="#ff843f" d="M18 0 35 9 18 18 1 9Z"/>
-          <path fill="#ff651f" d="M0 11 17 20V38L0 29Z"/>
-          <path fill="#e74c11" d="M19 20 36 11V29L19 38Z"/>
-          <path fill="white" d="m7 6 4-2 17 9v7l-4 2v-7Z"/>
-        </svg>MNM
+      <a class="marca" href="#geral" aria-label="FH, início">
+        <img src="/assets/logo.jpeg" alt="Logo FH">
       </a>
       <nav aria-label="Navegação principal">
-        <a href="#geral" aria-current="page"><svg><use href="#painel"/></svg>Visão geral</a>
-        <a href="#catalogo"><svg><use href="#caixa"/></svg>Catálogo</a>
-        <a href="#favoritos"><svg><use href="#estrela"/></svg>Favoritos<span id="nFavoritos" hidden></span></a>
+        <a href="#geral" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/painel.svg#icone"/></svg>Visão geral</a>
+        <a href="#catalogo"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/caixa.svg#icone"/></svg>Catálogo</a>
+        <a href="#favoritos"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/estrela.svg#icone"/></svg>Favoritos<span id="nFavoritos" hidden></span></a>
+        <a href="#revisao"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/duplicidades.svg#icone"/></svg>Duplicidades</a>
       </nav>
       <div class="utilidades">
-        <button id="fonte" title="Ver informações da planilha" disabled>
-          <svg><use href="#planilha"/></svg><span id="nomeArquivo">Planilha local</span>
-          <svg class="mini"><use href="#baixo"/></svg>
+        <label class="seletor-base">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/planilha.svg#icone"/></svg>
+          <select id="bases" aria-label="Base de produtos" disabled><option>Carregando bases…</option></select>
+        </label>
+        <button id="fonte" class="icone" title="Informações da base" aria-label="Informações da base" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/info.svg#icone"/></svg>
         </button>
-        <button class="icone" id="tema" aria-label="Usar modo escuro"><svg><use href="#lua"/></svg></button>
       </div>
     </div>
   </header>
@@ -58,62 +39,36 @@
   <main class="limite">
     <div class="cabecalho">
       <div>
-        <h1 id="titulo">Painel de produtos</h1>
+        <h1 id="titulo">Dashboard</h1>
         <div class="origem">
-          <svg><use href="#galpao"/></svg><span id="local">Base local</span>
+          <span id="local">Base local</span>
           <span class="ponto"></span>
-          <svg><use href="#relogio"/></svg><span id="hora" role="status">Lendo planilha…</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/relogio.svg#icone"/></svg><span id="hora" role="status">Lendo planilha…</span>
         </div>
       </div>
       <div class="acoes">
-        <button class="botao" id="atualizar"><svg><use href="#reler"/></svg>Atualizar</button>
-        <button class="botao principal" id="exportar" disabled><svg><use href="#baixar"/></svg>Exportar CSV</button>
+        <button class="botao" id="atualizar"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/reler.svg#icone"/></svg>Atualizar</button>
+        <button class="botao vermelho" id="historico">Histórico</button>
+        <button class="botao vermelho" id="pdf" disabled>Relatório PDF</button>
       </div>
     </div>
     <div id="aviso" role="alert" hidden></div>
     <div id="ativos" aria-label="Filtros ativos" hidden></div>
 
-    <div id="resumo">
-      <section class="metricas" aria-label="Indicadores">
-        <article class="card metrica laranja">
+
+  <div id="resumo">
+          <section class="metricas" aria-label="Indicadores">
+        <article class="metrica">
           <div><h2>Códigos únicos</h2><strong id="codigos">—</strong></div>
-          <svg class="arte" viewBox="0 0 92 86" aria-hidden="true">
-            <path class="sombra" d="m4 61 40-22 43 22-39 22Z"/>
-            <path class="lado" d="m13 26 33 17v35L13 60Z"/><path class="frente" d="M46 43 79 26v34L46 78Z"/>
-            <path class="tampa" d="M13 26 46 9l33 17-33 17Z"/>
-            <path class="fita" d="m27 19 8-4 33 17v13l-4-1-4 5V36Z"/>
-            <path d="m22 47 14 7m-14-2 8 4M51 66l4-2m3-1 13-7"/>
-          </svg>
         </article>
-        <article class="card metrica azul">
+        <article class="metrica">
           <div><h2>Grupos de produtos</h2><strong id="grupos">—</strong></div>
-          <svg class="arte" viewBox="0 0 92 86" aria-hidden="true">
-            <defs><g id="bloco"><path class="lado" d="m0 10 18 10v20L0 30Z"/><path class="frente" d="m18 20 18-10v20L18 40Z"/><path class="tampa" d="M0 10 18 0l18 10-18 10Z"/><path d="m10 5 18 10v6m-23 6 5 2.5"/></g></defs>
-            <path class="sombra" d="m1 60 44-23 45 23-44 24Z"/>
-            <use href="#bloco" x="7" y="36"/><use href="#bloco" x="49" y="36"/><use href="#bloco" x="28" y="4"/>
-          </svg>
         </article>
-        <article class="card metrica verde">
+        <article class="metrica">
           <div><h2>Descrições distintas</h2><strong id="distintas">—</strong></div>
-          <svg class="arte" viewBox="0 0 92 86" aria-hidden="true">
-            <defs><g id="camada"><path class="lado" d="m11 22 36 18 34-20v6L47 46 11 28Z"/><path class="frente" d="M47 40 81 20v6L47 46Z"/><path class="tampa" d="M11 22 45 2l36 18-34 20Z"/></g></defs>
-            <path class="sombra" d="m4 61 41-24 43 22-41 24Z"/>
-            <use href="#camada" y="31"/><use href="#camada" y="19"/><use href="#camada" y="7"/>
-            <path d="m32 27 17 9M39 23l17 9m-10-13 10 5"/>
-          </svg>
         </article>
-        <button class="card metrica roxo" id="repeticoes" title="Filtrar descrições que aparecem em várias linhas da planilha" aria-pressed="false">
+        <button class="metrica" id="repeticoes" title="Filtrar descrições que aparecem em várias linhas da seleção" aria-pressed="false">
           <span><span class="rotulo">Descrições repetidas</span><strong id="repetidas">—</strong></span>
-          <svg class="arte" viewBox="0 0 92 86" aria-hidden="true">
-            <path class="sombra" d="m4 62 44-22 38 20-43 22Z"/>
-            <path class="frente" d="M49 6 19 21v44l31-16 9-5V12Z"/>
-            <path class="lado" d="m19 21 5 3v44l-5-3Z"/>
-            <path class="tampa" d="M24 24 55 8l6 4v37L24 68Z"/>
-            <path class="lado" d="m29 31 32-16 5 3-32 16v43l-5-3Z"/>
-            <path class="tampa" d="m34 34 32-16 9 6v32L34 77Z"/>
-            <path class="frente" d="M66 18v11l9-5Z"/>
-            <path d="m43 43 16-8M43 50l23-12M43 57l23-12M43 64l11-6"/>
-          </svg>
         </button>
       </section>
 
@@ -121,21 +76,16 @@
         <article class="card grafico">
           <div class="linha">
             <h2>Cadastros por grupo
-              <button class="ajuda" aria-label="Como são definidos os grupos?" data-dica="A primeira palavra do produto define o grupo. Clique em uma barra para filtrar o painel."><svg><use href="#info"/></svg></button>
+              <button class="ajuda" aria-label="Como são definidos os grupos?" data-dica="A primeira palavra do produto define o grupo. Clique em uma barra para filtrar o painel."><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/info.svg#icone"/></svg></button>
             </h2>
-            <label class="seletor">
-              <select id="top" aria-label="Quantidade de grupos no gráfico">
-                <option value="5">Top 5</option><option value="8" selected>Top 8</option><option value="10">Top 10</option>
-              </select>
-              <svg class="mini"><use href="#baixo"/></svg>
-            </label>
+            <span class="top-fixo">Top 10</span>
           </div>
           <div class="rolagem"><div id="barras"></div></div>
         </article>
         <article class="card grafico">
           <div class="linha">
             <h2>Grupos por tamanho
-              <button class="ajuda" aria-label="Como é calculado o tamanho?" data-dica="Cada grupo é contado uma vez. Seu tamanho é o total de cadastros do grupo na planilha inteira. Selecione uma faixa para filtrar."><svg><use href="#info"/></svg></button>
+              <button class="ajuda" aria-label="Como é calculado o tamanho?" data-dica="Cada grupo é contado uma vez. Seu tamanho é o total de cadastros do grupo na base selecionada. Selecione uma faixa para filtrar."><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/info.svg#icone"/></svg></button>
             </h2>
           </div>
           <div class="distribuicao">
@@ -147,19 +97,28 @@
           </div>
         </article>
       </section>
-    </div>
 
+  </div>
+      <section id="auditoria" class="card" hidden>
+      <h2>Revisão de descrições</h2>
+      <p id="balanco"></p>
+      <p>Repetições são verificadas na base selecionada. Clique na descrição para consultar os outros códigos.</p>
+    </section>
     <section class="card tabela" aria-labelledby="nomeTabela">
       <div class="ferramentas">
         <h2 id="nomeTabela">Produtos <span id="contagem" aria-live="polite">—</span></h2>
         <div class="acoes">
           <label class="busca">
-            <svg><use href="#lupa"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/lupa.svg#icone"/></svg>
             <input id="busca" type="search" aria-label="Buscar produto ou código" placeholder="Buscar produto ou código..." autocomplete="off">
             <kbd>/</kbd>
           </label>
-          <button id="filtrar" class="botao"><svg><use href="#ajustes"/></svg>Filtros<span id="nFiltros" hidden></span></button>
+          <button id="filtrar" class="botao" aria-controls="filtros" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ajustes.svg#icone"/></svg>Filtros<span id="nFiltros" hidden></span></button>
         </div>
+      </div>
+      <div class="extras">
+        <label>Lista de favoritos <select id="lista"></select></label>
+        <button id="novaLista">+ Nova lista</button><button id="excluirLista" hidden>Excluir lista</button>
       </div>
       <div class="rolagem">
         <table aria-label="Cadastros do Excel">
@@ -169,30 +128,35 @@
             <th><button data-coluna="grupo">Grupo</button></th>
             <th><button data-coluna="deposito">Depósito</button></th>
             <th><button data-coluna="linha" title="Ordenar pela linha de origem no Excel">Linha</button></th>
-            <th aria-label="Favorito"></th>
+            <th aria-label="Favoritar"></th>
           </tr></thead>
           <tbody id="linhas"></tbody>
         </table>
       </div>
       <div class="vazio" id="vazio" hidden></div>
       <div class="rodape">
-        <label>Por página <select id="limite"><option>10</option><option>25</option><option>50</option><option>100</option></select></label>
         <span id="intervalo"></span>
+        <form id="ir"><label>Página <input type="number" min="1" required id="destino"></label><button>Ir</button></form>
         <div id="paginas" aria-label="Paginação"></div>
       </div>
     </section>
     <noscript>Ative o JavaScript no navegador para consultar o catálogo.</noscript>
-  </main>
 
-  <dialog id="filtros" aria-labelledby="nomeFiltros">
+  </main>
+    <dialog id="filtros" aria-labelledby="nomeFiltros">
     <form id="formFiltros">
-      <div class="linha"><h2 id="nomeFiltros">Filtrar produtos</h2><button type="button" class="icone sair" aria-label="Fechar"><svg><use href="#fechar"/></svg></button></div>
-      <label>Grupo<select id="grupo"></select></label>
+      <div class="linha"><h2 id="nomeFiltros">Filtrar produtos</h2><button type="button" class="icone sair" aria-label="Fechar"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/fechar.svg#icone"/></svg></button></div>
+      <div class="atalhos"><select aria-label="Filtros salvos" id="salvos"></select><button type="button" id="guardar">Salvar</button><button type="button" id="apagar">Excluir</button></div>
+      <label>Grupos<input type="search" id="grupo" list="gruposLista" placeholder="Digite ou escolha um grupo"><datalist id="gruposLista"></datalist></label>
+      <button type="button" id="adicionar">+ Adicionar grupo</button>
+      <div id="escolhas" class="atalhos"></div>
+      <label>Situação<select id="situacao"><option value="">Todas</option><option value="ativo">Exceto inativados</option><option value="inativo">Inativados</option></select></label>
+      <label>Qualidade<select id="alerta"><option value="">Todas</option><option value="similar">Descrições semelhantes</option><option value="ausente">Dados incompletos</option><option value="duplicado">Código repetido</option></select></label>
       <label>Depósito<select id="deposito"></select></label>
-      <label>Tamanho do grupo na planilha<select id="faixa"></select></label>
+      <label>Tamanho do grupo na base<select id="faixa"></select></label>
       <label>Descrição<select id="tipo">
         <option value="">Todas as descrições</option>
-        <option value="repetida">Repetida na planilha</option>
+        <option value="repetida">Repetida na base</option>
         <option value="unica">Aparece uma única vez</option>
       </select></label>
       <div class="acoes">
@@ -202,10 +166,12 @@
     </form>
   </dialog>
   <dialog id="detalhes" aria-labelledby="nomeDetalhe">
-    <div class="linha"><h2 id="nomeDetalhe">Detalhes</h2><button class="icone sair" aria-label="Fechar"><svg><use href="#fechar"/></svg></button></div>
+    <div class="linha"><h2 id="nomeDetalhe">Detalhes</h2><button class="icone sair" aria-label="Fechar"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/fechar.svg#icone"/></svg></button></div>
     <div id="conteudo"></div>
   </dialog>
+  <section id="relatorio"></section>
   <div id="dica" role="tooltip" hidden></div>
   <div id="mensagem" role="status" hidden></div>
+
 </body>
 </html>
